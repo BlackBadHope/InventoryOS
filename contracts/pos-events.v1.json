@@ -1,0 +1,191 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inventoryos.local/contracts/pos-events.v1.json",
+  "title": "InventoryOS Mobile POS Domain Events v1",
+  "description": "Event payload contracts for Day-1 Mobile POS shifts, sales, payments, fiscal receipts, and refunds with atomic stock linkage.",
+  "type": "object",
+  "$defs": {
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amountMinor", "currency"],
+      "properties": {
+        "amountMinor": { "type": "integer" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      }
+    },
+    "PaymentMethod": { "type": "string", "enum": ["cash", "card_terminal", "nfc_tap_to_pay", "qr_instant", "mixed"] },
+    "SaleLinePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lineId", "itemId", "itemTypeId", "nodeId", "quantity", "unitPriceMinor", "taxMinor", "lineTotalMinor"],
+      "properties": {
+        "lineId": { "type": "string", "minLength": 1 },
+        "itemId": { "type": "string", "minLength": 1 },
+        "itemTypeId": { "type": "string", "minLength": 1 },
+        "nodeId": { "type": "string", "minLength": 1 },
+        "reservationId": { "type": ["string", "null"] },
+        "quantity": { "type": "number", "exclusiveMinimum": 0 },
+        "unitPriceMinor": { "type": "integer", "minimum": 0 },
+        "taxMinor": { "type": "integer", "minimum": 0 },
+        "lineTotalMinor": { "type": "integer", "minimum": 0 },
+        "label": { "type": ["string", "null"] }
+      }
+    },
+    "shift_opened": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shiftId", "deviceId", "warehouseNodeId", "openingCashMinor", "currency", "openedBy"],
+      "properties": {
+        "shiftId": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "warehouseNodeId": { "type": "string" },
+        "openingCashMinor": { "type": "integer", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "openedBy": { "type": "string" }
+      }
+    },
+    "shift_closed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shiftId", "closingCashMinor", "expectedCashMinor", "discrepancyMinor", "closedBy"],
+      "properties": {
+        "shiftId": { "type": "string" },
+        "closingCashMinor": { "type": "integer", "minimum": 0 },
+        "expectedCashMinor": { "type": "integer", "minimum": 0 },
+        "discrepancyMinor": { "type": "integer" },
+        "closedBy": { "type": "string" },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "sale_created": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["saleId", "shiftId", "currency", "cashierId"],
+      "properties": {
+        "saleId": { "type": "string" },
+        "shiftId": { "type": "string" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "cashierId": { "type": "string" },
+        "customerRef": { "type": ["string", "null"] }
+      }
+    },
+    "sale_item_added": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["saleId", "line"],
+      "properties": {
+        "saleId": { "type": "string" },
+        "line": { "$ref": "#/$defs/SaleLinePayload" }
+      }
+    },
+    "sale_item_removed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["saleId", "lineId", "reason"],
+      "properties": {
+        "saleId": { "type": "string" },
+        "lineId": { "type": "string" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "sale_completed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["saleId", "shiftId", "subtotalMinor", "taxMinor", "totalMinor", "currency", "paymentIds", "stockConsumptionEventIds", "fiscalReceiptId", "completedBy"],
+      "properties": {
+        "saleId": { "type": "string" },
+        "shiftId": { "type": "string" },
+        "subtotalMinor": { "type": "integer", "minimum": 0 },
+        "taxMinor": { "type": "integer", "minimum": 0 },
+        "totalMinor": { "type": "integer", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "paymentIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "stockConsumptionEventIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "fiscalReceiptId": { "type": ["string", "null"] },
+        "completedBy": { "type": "string" }
+      }
+    },
+    "sale_voided": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["saleId", "reason", "voidedBy"],
+      "properties": {
+        "saleId": { "type": "string" },
+        "reason": { "type": "string", "minLength": 1 },
+        "voidedBy": { "type": "string" }
+      }
+    },
+    "payment_authorized": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paymentId", "saleId", "method", "amountMinor", "currency", "providerRef"],
+      "properties": {
+        "paymentId": { "type": "string" },
+        "saleId": { "type": "string" },
+        "method": { "$ref": "#/$defs/PaymentMethod" },
+        "amountMinor": { "type": "integer", "minimum": 1 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "providerRef": { "type": "string" }
+      }
+    },
+    "payment_captured": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paymentId", "saleId", "amountMinor", "currency", "providerRef"],
+      "properties": {
+        "paymentId": { "type": "string" },
+        "saleId": { "type": "string" },
+        "amountMinor": { "type": "integer", "minimum": 1 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "providerRef": { "type": "string" }
+      }
+    },
+    "payment_failed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paymentId", "saleId", "method", "amountMinor", "currency", "errorCode", "reason"],
+      "properties": {
+        "paymentId": { "type": "string" },
+        "saleId": { "type": "string" },
+        "method": { "$ref": "#/$defs/PaymentMethod" },
+        "amountMinor": { "type": "integer", "minimum": 1 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "errorCode": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    },
+    "fiscal_receipt_issued": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receiptId", "saleId", "fiscalNumber", "totalMinor", "currency", "fiscalSignature", "qrPayload"],
+      "properties": {
+        "receiptId": { "type": "string" },
+        "saleId": { "type": "string" },
+        "fiscalNumber": { "type": "string" },
+        "totalMinor": { "type": "integer", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "fiscalSignature": { "type": "string" },
+        "qrPayload": { "type": "string" },
+        "printed": { "type": "boolean" }
+      }
+    },
+    "refund_processed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["refundId", "saleId", "shiftId", "amountMinor", "currency", "reason", "restocked", "processedBy"],
+      "properties": {
+        "refundId": { "type": "string" },
+        "saleId": { "type": "string" },
+        "shiftId": { "type": "string" },
+        "amountMinor": { "type": "integer", "minimum": 1 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "reason": { "type": "string", "minLength": 1 },
+        "restocked": { "type": "boolean" },
+        "restockNodeId": { "type": ["string", "null"] },
+        "restockedEventIds": { "type": "array", "items": { "type": "string" } },
+        "processedBy": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+name: inventory_enterprise
+description: Pure Dart enterprise access control, full Mobile POS & commerce engine, ПРРО fiscalization, ESC/POS & ZPL printing, tamper-evident audit export, ERP CSV connector, and IoT telemetry bridge for InventoryOS.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  crypto: ^3.0.7
+  cryptography: ^2.7.0
+  inventory_core:
+    path: ../inventory_core
+  inventory_storage:
+    path: ../inventory_storage
+  inventory_sync:
+    path: ../inventory_sync
+  meta: ^1.17.0
+
+dev_dependencies:
+  lints: ^5.1.1
+  path: ^1.9.1
+  test: ^1.25.0

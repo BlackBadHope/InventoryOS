@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  layer-boundary-guard:
+    name: Layer Boundary Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify zero Flutter imports in pure-Dart packages & local_host
+        run: |
+          if git grep -n "package:flutter/" packages/ apps/local_host/; then
+            echo "::error::Pure-Dart packages and apps/local_host must not import package:flutter/"
+            exit 1
+          fi
+          echo "Layer boundary check passed: 0 Flutter imports in packages/ and apps/local_host/."
+
+  dart-packages:
+    name: Dart (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - packages/inventory_core
+          - packages/inventory_storage
+          - packages/inventory_sync
+          - packages/inventory_enterprise
+          - apps/local_host
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install SQLite3 runtime library
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+
+      - name: Setup Dart SDK
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Install dependencies
+        working-directory: ${{ matrix.package }}
+        run: dart pub get
+
+      - name: Static analysis
+        working-directory: ${{ matrix.package }}
+        run: dart analyze --fatal-infos
+
+      - name: Run test suite
+        working-directory: ${{ matrix.package }}
+        run: dart test -r expanded
+
+  flutter-mobile-app:
+    name: Flutter (apps/mobile_app)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install SQLite3 runtime library
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+
+      - name: Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        working-directory: apps/mobile_app
+        run: flutter pub get
+
+      - name: Static analysis
+        working-directory: apps/mobile_app
+        run: flutter analyze
+
+      - name: Run E2E & widget tests
+        working-directory: apps/mobile_app
+        run: flutter test -r expanded

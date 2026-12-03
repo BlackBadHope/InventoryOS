@@ -1,0 +1,58 @@
+﻿# Dart & Flutter
+.dart_tool/
+.packages
+build/
+pubspec.lock
+*.g.dart
+*.freezed.dart
+coverage/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Compiled binaries & release artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+*.apk
+*.aab
+*.ipa
+*.app
+*.msix
+
+# Android / Gradle local artifacts
+.gradle/
+**/android/local.properties
+**/android/.cxx/
+**/android/captures/
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local databases, models & runtime state
+*.sqlite
+*.sqlite*
+*.db
+*.db-*
+*.gguf
+*.log
+
+# Secrets, credentials & signing material (NEVER commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+*.secret
+secrets/

@@ -1,0 +1,158 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inventoryos.local/contracts/sync-v1.json",
+  "title": "InventoryOS Offline-First Sync Protocol v1",
+  "description": "Causal offline sync contracts: handshake, pull, push, conflict receipt, and media-chunk transfer.",
+  "type": "object",
+  "$defs": {
+    "Hlc": { "$ref": "event-envelope.v1.json#/$defs/Hlc" },
+    "HandshakeRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocolVersion", "deviceId", "authToken", "clientHlc", "lastKnownRevision"],
+      "properties": {
+        "protocolVersion": { "const": "sync-v1" },
+        "deviceId": { "type": "string", "minLength": 1 },
+        "authToken": { "type": "string", "minLength": 1 },
+        "clientHlc": { "$ref": "#/$defs/Hlc" },
+        "lastKnownRevision": { "type": "integer", "minimum": 0 },
+        "capabilities": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "HandshakeResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocolVersion", "serverDeviceId", "authenticatedDeviceId", "authenticatedActorId", "serverHlc", "serverRevision", "headHash", "capabilities"],
+      "properties": {
+        "protocolVersion": { "const": "sync-v1" },
+        "serverDeviceId": { "type": "string", "minLength": 1 },
+        "authenticatedDeviceId": { "type": "string", "minLength": 1 },
+        "authenticatedActorId": { "type": "string", "minLength": 1 },
+        "serverHlc": { "$ref": "#/$defs/Hlc" },
+        "serverRevision": { "type": "integer", "minimum": 0 },
+        "headHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "capabilities": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "PullRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deviceId", "actorId", "sinceRevision", "limit"],
+      "properties": {
+        "deviceId": { "type": "string", "minLength": 1 },
+        "actorId": { "type": "string", "minLength": 1 },
+        "sinceRevision": { "type": "integer", "minimum": 0 },
+        "sinceHlc": { "$ref": "#/$defs/Hlc" },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 1000 }
+      }
+    },
+    "PullResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["serverRevision", "serverHlc", "headHash", "hasMore", "events"],
+      "properties": {
+        "serverRevision": { "type": "integer", "minimum": 0 },
+        "serverHlc": { "$ref": "#/$defs/Hlc" },
+        "headHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "hasMore": { "type": "boolean" },
+        "events": { "type": "array", "items": { "$ref": "event-envelope.v1.json" } }
+      }
+    },
+    "SyncPushOperation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idempotencyKey", "type", "originDeviceId", "actorId", "baseRevision", "clientHlc", "payload"],
+      "properties": {
+        "idempotencyKey": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "originDeviceId": { "type": "string", "minLength": 1 },
+        "actorId": { "type": "string", "minLength": 1 },
+        "baseRevision": { "type": "integer", "minimum": 0 },
+        "targetEntityId": { "type": ["string", "null"] },
+        "expectedEntityVersion": { "type": ["integer", "null"], "minimum": 0 },
+        "clientHlc": { "$ref": "#/$defs/Hlc" },
+        "payload": { "type": "object" }
+      }
+    },
+    "PushRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deviceId", "actorId", "clientHlc", "operations"],
+      "properties": {
+        "deviceId": { "type": "string", "minLength": 1 },
+        "actorId": { "type": "string", "minLength": 1 },
+        "clientHlc": { "$ref": "#/$defs/Hlc" },
+        "operations": { "type": "array", "items": { "$ref": "#/$defs/SyncPushOperation" } }
+      }
+    },
+    "ConflictReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receiptKey", "deviceId", "idempotencyKey", "conflictType", "originalReceiptPreserved", "message", "recordedAt"],
+      "properties": {
+        "receiptKey": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "deviceId": { "type": "string", "minLength": 1 },
+        "idempotencyKey": { "type": "string", "minLength": 1 },
+        "conflictType": { "type": "string", "enum": ["idempotency_payload_mismatch", "causal_version_conflict", "insufficient_stock_conflict"] },
+        "originalReceiptPreserved": { "type": "boolean" },
+        "conflictTaskId": { "type": ["string", "null"] },
+        "targetEntityId": { "type": ["string", "null"] },
+        "expectedEntityVersion": { "type": ["integer", "null"] },
+        "actualEntityVersion": { "type": ["integer", "null"] },
+        "clientBaseRevision": { "type": ["integer", "null"] },
+        "serverRevision": { "type": ["integer", "null"] },
+        "message": { "type": "string" },
+        "recordedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "SyncOperationOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "idempotencyKey", "receiptKey", "type"],
+      "properties": {
+        "status": { "type": "string", "enum": ["applied", "replayed", "conflict", "rejected"] },
+        "idempotencyKey": { "type": "string" },
+        "receiptKey": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "type": { "type": "string" },
+        "revision": { "type": ["integer", "null"] },
+        "result": {},
+        "conflict": { "$ref": "#/$defs/ConflictReceipt" },
+        "error": {
+          "type": "object",
+          "required": ["code", "message"],
+          "properties": { "code": { "type": "string" }, "message": { "type": "string" } }
+        }
+      }
+    },
+    "PushResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["serverRevision", "serverHlc", "headHash", "outcomes"],
+      "properties": {
+        "serverRevision": { "type": "integer", "minimum": 0 },
+        "serverHlc": { "$ref": "#/$defs/Hlc" },
+        "headHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "outcomes": { "type": "array", "items": { "$ref": "#/$defs/SyncOperationOutcome" } }
+      }
+    },
+    "MediaChunk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mediaId", "ownerAggregateType", "ownerAggregateId", "contentType", "chunkIndex", "totalChunks", "totalBytes", "sha256Chunk", "sha256Full", "dataBase64", "originDeviceId", "actorId"],
+      "properties": {
+        "mediaId": { "type": "string", "minLength": 1 },
+        "ownerAggregateType": { "type": "string", "enum": ["node", "item_type", "item", "task", "pos_receipt"] },
+        "ownerAggregateId": { "type": "string", "minLength": 1 },
+        "contentType": { "type": "string", "minLength": 1 },
+        "chunkIndex": { "type": "integer", "minimum": 0 },
+        "totalChunks": { "type": "integer", "minimum": 1 },
+        "totalBytes": { "type": "integer", "minimum": 1 },
+        "sha256Chunk": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "sha256Full": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "dataBase64": { "type": "string", "minLength": 1 },
+        "originDeviceId": { "type": "string", "minLength": 1 },
+        "actorId": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

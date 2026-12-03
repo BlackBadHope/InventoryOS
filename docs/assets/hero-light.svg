@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" role="img" aria-label="InventoryOS — Local-First Event-Sourced Domain Core">
+  <defs>
+    <pattern id="heroGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#94A3B8" opacity="0.35"/>
+    </pattern>
+    <radialGradient id="heroGlow" cx="14%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.09"/>
+      <stop offset="65%" stop-color="#4F46E5" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="heroClip">
+      <rect x="0.5" y="0.5" width="1279" height="339" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
+    .title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #0F172A; font-weight: 700; }
+    .subtitle { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #334155; font-weight: 400; }
+    .muted { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #475569; font-weight: 400; }
+    .eyebrow { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; fill: #0284C7; font-weight: 600; letter-spacing: 0.9px; }
+    .pill-txt { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; fill: #334155; font-weight: 500; }
+    .card-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #0F172A; font-weight: 650; }
+    .card-body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #475569; font-weight: 400; }
+    .mono-label { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; fill: #475569; font-weight: 500; }
+  </style>
+
+  <g clip-path="url(#heroClip)">
+    <rect x="0" y="0" width="1280" height="340" fill="#F8FAFC"/>
+    <rect x="0" y="0" width="1280" height="340" fill="url(#heroGrid)"/>
+    <rect x="0" y="0" width="1280" height="340" fill="url(#heroGlow)"/>
+
+    <!-- Subtle architectural ledger stack motif (right side) -->
+    <g opacity="0.9">
+      <line x1="1085" y1="54" x2="1085" y2="164" stroke="#0284C7" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
+      <line x1="965" y1="66" x2="965" y2="150" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="2 4" opacity="0.5"/>
+      <line x1="1205" y1="66" x2="1205" y2="150" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="2 4" opacity="0.5"/>
+    <g transform="translate(0,114)">
+      <polygon points="1085,0 1205,36 1085,72 965,36" fill="#FFFFFF" fill-opacity="0.85" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/>
+      <line x1="1015" y1="21" x2="1085" y2="42" stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1"/>
+      <line x1="1085" y1="42" x2="1155" y2="21" stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="1085" cy="36" r="3.5" fill="#CBD5E1" opacity="0.9"/>
+    </g>
+    <g transform="translate(0,72)">
+      <polygon points="1085,0 1205,36 1085,72 965,36" fill="#FFFFFF" fill-opacity="0.85" stroke="#4F46E5" stroke-opacity="0.55" stroke-width="1.2"/>
+      <line x1="1015" y1="21" x2="1085" y2="42" stroke="#4F46E5" stroke-opacity="0.35" stroke-width="1"/>
+      <line x1="1085" y1="42" x2="1155" y2="21" stroke="#4F46E5" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="1085" cy="36" r="3.5" fill="#4F46E5" opacity="0.9"/>
+    </g>
+    <g transform="translate(0,30)">
+      <polygon points="1085,0 1205,36 1085,72 965,36" fill="#E0F2FE" fill-opacity="0.65" stroke="#0284C7" stroke-opacity="0.75" stroke-width="1.2"/>
+      <line x1="1015" y1="21" x2="1085" y2="42" stroke="#0284C7" stroke-opacity="0.35" stroke-width="1"/>
+      <line x1="1085" y1="42" x2="1155" y2="21" stroke="#0284C7" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="1085" cy="36" r="3.5" fill="#0284C7" opacity="0.9"/>
+    </g>
+      <circle cx="1085" cy="66" r="6" fill="none" stroke="#0284C7" stroke-width="1" opacity="0.5"/>
+      <circle cx="1145" cy="108" r="2.5" fill="#059669" opacity="0.85"/>
+      <circle cx="1025" cy="108" r="2.5" fill="#4F46E5" opacity="0.85"/>
+    </g>
+  </g>
+
+  <!-- Crisp outer border -->
+  <rect x="0.5" y="0.5" width="1279" height="339" rx="16" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- Top eyebrow status pill -->
+  <g transform="translate(56,36)">
+    <rect x="0" y="0" width="250" height="28" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <circle cx="14" cy="14" r="3.5" fill="#059669"/>
+    <text x="26" y="18" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#334155">SYSTEMS CORE · EVENT-SOURCED</text>
+  </g>
+
+  <!-- Geometric Brand Mark: Precision Isometric Layered Cube / Ledger Emblem -->
+  <g transform="translate(56,92)">
+    <rect x="0" y="0" width="92" height="92" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <!-- Isometric cube centered at (46,46) -->
+    <!-- Outer hexagon facets -->
+    <polygon points="46,16 74,31 46,46 18,31" fill="#0284C7"/>
+    <polygon points="18,31 46,46 46,76 18,61" fill="#4F46E5"/>
+    <polygon points="74,31 46,46 46,76 74,61" fill="#0F172A"/>
+    <!-- Layered slice accent lines (event-sourced ledger strata) -->
+    <polyline points="24,44 46,56 68,44" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <polyline points="24,54 46,66 68,54" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+    <!-- Central top node -->
+    <polygon points="46,24 58,31 46,38 34,31" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="46" cy="31" r="2.6" fill="#0284C7"/>
+  </g>
+
+  <!-- Brand Typography & Tagline -->
+  <text x="172" y="144" class="title" font-size="52" letter-spacing="-1.2">Inventory<tspan fill="#0284C7">OS</tspan></text>
+  <text x="172" y="178" class="subtitle" font-size="16">Local-First Event-Sourced Domain Core · Wi-Fi &amp; BLE Sync · SMARTIS AI · Enterprise Mobile POS</text>
+
+  <!-- Clean horizontal divider -->
+  <line x1="56" y1="226" x2="1224" y2="226" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Bottom 4 metadata pills -->
+  <g transform="translate(56,258)">
+    <rect x="0" y="0" width="148" height="38" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <circle cx="16" cy="19" r="3.5" fill="#0284C7"/>
+    <text x="29" y="23.5" class="pill-txt" font-size="12.5">Pure Dart Core</text>
+  </g>
+  <g transform="translate(218,258)">
+    <rect x="0" y="0" width="192" height="38" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <circle cx="16" cy="19" r="3.5" fill="#059669"/>
+    <text x="29" y="23.5" class="pill-txt" font-size="12.5">Offline-First · E2EE</text>
+  </g>
+  <g transform="translate(424,258)">
+    <rect x="0" y="0" width="216" height="38" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <circle cx="16" cy="19" r="3.5" fill="#4338CA"/>
+    <text x="29" y="23.5" class="pill-txt" font-size="12.5">Android · iOS · Desktop</text>
+  </g>
+  <g transform="translate(654,258)">
+    <rect x="0" y="0" width="210" height="38" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <circle cx="16" cy="19" r="3.5" fill="#0284C7"/>
+    <text x="29" y="23.5" class="pill-txt" font-size="12.5">Zero Core Dependencies</text>
+  </g>
+
+  <!-- Right-aligned specification stamp -->
+  <text x="1224" y="281" text-anchor="end" class="mono" font-size="11.5" fill="#475569" letter-spacing="0.5">HLC · ED25519 · DRAFT 2020-12</text>
+</svg>

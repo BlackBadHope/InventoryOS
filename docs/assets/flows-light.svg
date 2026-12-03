@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" role="img" aria-label="InventoryOS Core Flows — Local-First Multi-Device Sync and SMARTIS AI &amp; Mobile POS Pipeline">
+  <defs>
+    <pattern id="flowsGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#94A3B8" opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <clipPath id="flowsClip">
+      <rect x="0.5" y="0.5" width="1279" height="479" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
+    .title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #0F172A; font-weight: 700; }
+    .subtitle { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #334155; font-weight: 400; }
+    .muted { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #475569; font-weight: 400; }
+    .eyebrow { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; fill: #0284C7; font-weight: 600; letter-spacing: 0.9px; }
+    .pill-txt { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; fill: #334155; font-weight: 500; }
+    .card-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #0F172A; font-weight: 650; }
+    .card-body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #475569; font-weight: 400; }
+    .mono-label { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; fill: #475569; font-weight: 500; }
+  </style>
+
+  <g clip-path="url(#flowsClip)">
+    <rect x="0" y="0" width="1280" height="480" fill="#F8FAFC"/>
+    <rect x="0" y="0" width="1280" height="480" fill="url(#flowsGrid)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="479" rx="16" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- ================================================================== -->
+  <!-- LEFT CARD: Local-First Multi-Device Sync (x=36..628, w=592, h=416) -->
+  <!-- ================================================================== -->
+  <g>
+    <rect x="36" y="32" width="592" height="416" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <!-- Card header -->
+    <rect x="60" y="52" width="114" height="22" rx="6" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1"/>
+    <text x="117" y="66.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#0284C7">SYNC ENGINE</text>
+    <text x="604" y="67" text-anchor="end" class="mono-label" font-size="11">E2EE · ZERO CLOUD</text>
+    <text x="60" y="96" class="card-title" font-size="18.5">Local-First Multi-Device Sync</text>
+    <line x1="60" y1="110" x2="604" y2="110" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Step 1: QR X25519 Pairing (y=128..194, h=66) -->
+    <g transform="translate(60,128)">
+      <rect x="0" y="0" width="544" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="16" y="21" width="34" height="24" rx="6" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1"/>
+      <text x="33" y="37" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#0284C7">01</text>
+      <text x="66" y="29" class="card-title" font-size="14.5">QR X25519 Pairing</text>
+      <text x="66" y="49" class="card-body" font-size="12">Out-of-band ECDH handshake · Ed25519 identity · AES-256-GCM session</text>
+    </g>
+
+    <!-- Branching connector: Step 1 -> Step 2A & 2B (y=194..222) -->
+    <line x1="332" y1="194" x2="332" y2="207" stroke="#64748B" stroke-width="1.5"/>
+    <line x1="180" y1="207" x2="484" y2="207" stroke="#64748B" stroke-width="1.5"/>
+    <line x1="180" y1="207" x2="180" y2="219" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="484" y1="207" x2="484" y2="219" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Step 2A: BLE Mesh (x=60, w=240, y=222..314, h=92) -->
+    <g transform="translate(60,222)">
+      <rect x="0" y="0" width="240" height="92" rx="10" fill="#F8FAFC" stroke="#A5B4FC" stroke-width="1.2"/>
+      <rect x="14" y="13" width="38" height="20" rx="5" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1"/>
+      <text x="33" y="26.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#4338CA">02A</text>
+      <text x="226" y="26.5" text-anchor="end" class="mono-label" font-size="10">FALLBACK</text>
+      <text x="14" y="54" class="card-title" font-size="14">BLE Mesh</text>
+      <text x="14" y="73" class="card-body" font-size="12">Routerless MTU/CRC16 frames</text>
+    </g>
+
+    <!-- Bidirectional arrow between 2A and 2B (x=300..364, gap=64) -->
+    <g>
+      <line x1="306" y1="268" x2="358" y2="268" stroke="#0284C7" stroke-width="1.6" marker-start="url(#arr-sky)" marker-end="url(#arr-sky)"/>
+      <text x="332" y="255" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#0284C7">AUTO</text>
+      <text x="332" y="285" text-anchor="middle" class="mono" font-size="9.5" font-weight="500" fill="#475569">HANDOFF</text>
+    </g>
+
+    <!-- Step 2B: Auto Wi-Fi LAN Upgrade (x=364, w=240, y=222..314, h=92) -->
+    <g transform="translate(364,222)">
+      <rect x="0" y="0" width="240" height="92" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.2"/>
+      <rect x="14" y="13" width="38" height="20" rx="5" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1"/>
+      <text x="33" y="26.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#0284C7">02B</text>
+      <text x="226" y="26.5" text-anchor="end" class="mono-label" font-size="10">FAST PATH</text>
+      <text x="14" y="54" class="card-title" font-size="14">Auto Wi-Fi LAN Upgrade</text>
+      <text x="14" y="73" class="subtitle" font-size="12">HTTP/WS delta stream over LAN</text>
+    </g>
+
+    <!-- Merge connector: Step 2A & 2B -> Step 3 (y=314..344) -->
+    <line x1="180" y1="314" x2="180" y2="327" stroke="#059669" stroke-width="1.5"/>
+    <line x1="484" y1="314" x2="484" y2="327" stroke="#059669" stroke-width="1.5"/>
+    <line x1="180" y1="327" x2="484" y2="327" stroke="#059669" stroke-width="1.5"/>
+    <line x1="332" y1="327" x2="332" y2="341" stroke="#059669" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+
+    <!-- Step 3: Causal HLC + Sync Conflict Queue (y=344..414, h=70) -->
+    <g transform="translate(60,344)">
+      <rect x="0" y="0" width="544" height="70" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+      <rect x="16" y="23" width="34" height="24" rx="6" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1"/>
+      <text x="33" y="39" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#047857">03</text>
+      <text x="66" y="31" class="card-title" font-size="14.5">Causal HLC + Sync Conflict Queue</text>
+      <text x="66" y="51" class="subtitle" font-size="12">Deterministic causal ordering · Hash-chain audit · Zero silent overwrites</text>
+    </g>
+  </g>
+
+  <!-- ================================================================== -->
+  <!-- RIGHT CARD: SMARTIS AI & Mobile POS Pipeline (x=652..1244, w=592)  -->
+  <!-- ================================================================== -->
+  <g>
+    <rect x="652" y="32" width="592" height="416" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <!-- Card header -->
+    <rect x="676" y="52" width="136" height="22" rx="6" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1"/>
+    <text x="744" y="66.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#4338CA">AI &amp; POS FLOW</text>
+    <text x="1220" y="67" text-anchor="end" class="mono-label" font-size="11">POLICY-GATED · FAIL-OPEN</text>
+    <text x="676" y="96" class="card-title" font-size="18.5">SMARTIS AI &amp; Mobile POS Pipeline</text>
+    <line x1="676" y1="110" x2="1220" y2="110" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- 4 Pipeline Steps -->
+    <g transform="translate(676,128)">
+      <rect x="0" y="0" width="544" height="55" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="14" y="15.5" width="34" height="24" rx="6" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1"/>
+      <text x="31" y="31.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#0284C7">01</text>
+      <text x="62" y="24" class="card-title" font-size="14">Voice / Scan / OCR</text>
+      <text x="62" y="42" class="card-body" font-size="12">Natural-language command, barcode capture &amp; receipt OCR</text>
+    </g>
+    <line x1="948" y1="183" x2="948" y2="202" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+    <g transform="translate(676,205)">
+      <rect x="0" y="0" width="544" height="55" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="14" y="15.5" width="34" height="24" rx="6" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1"/>
+      <text x="31" y="31.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#4338CA">02</text>
+      <text x="62" y="24" class="card-title" font-size="14">Signed Proposal / Cart</text>
+      <text x="62" y="42" class="card-body" font-size="12">Typed CP1 action draft &amp; cryptographically signed cart</text>
+    </g>
+    <line x1="948" y1="260" x2="948" y2="279" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+    <g transform="translate(676,282)">
+      <rect x="0" y="0" width="544" height="55" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.4"/>
+      <rect x="14" y="15.5" width="34" height="24" rx="6" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1"/>
+      <text x="31" y="31.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#0284C7">03</text>
+      <text x="62" y="24" class="card-title" font-size="14">Dry-Run + RBAC + SSID/GPS Gate</text>
+      <text x="62" y="42" class="subtitle" font-size="12">Policy simulation, role guard &amp; geofenced shift check</text>
+    </g>
+    <line x1="948" y1="337" x2="948" y2="356" stroke="#059669" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+    <g transform="translate(676,359)">
+      <rect x="0" y="0" width="544" height="55" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+      <rect x="14" y="15.5" width="34" height="24" rx="6" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1"/>
+      <text x="31" y="31.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#047857">04</text>
+      <text x="62" y="24" class="card-title" font-size="14">Atomic Stock + PRRO e-Receipt + ESC/POS</text>
+      <text x="62" y="42" class="subtitle" font-size="12">Event ledger commit, fiscal e-receipt &amp; thermal print</text>
+    </g>
+  </g>
+</svg>

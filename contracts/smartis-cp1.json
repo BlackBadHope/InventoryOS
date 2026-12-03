@@ -1,0 +1,69 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inventoryos.local/contracts/smartis-cp1.json",
+  "title": "SMARTIS Command Protocol v1 (CP1)",
+  "description": "Deterministic 15-intent multilingual command protocol (UK/EN/RU) with tamper-evident signed proposal execution policy.",
+  "type": "object",
+  "$defs": {
+    "Language": { "type": "string", "enum": ["uk", "en", "ru", "unknown"] },
+    "Intent": {
+      "type": "string",
+      "enum": [
+        "create_node", "create_item_type", "create_item", "place_item", "move_item",
+        "receive_item", "consume_item", "count_item", "reserve_item", "release_reservation",
+        "fulfill_reservation", "assign_code", "revoke_code", "create_task", "soft_delete_entity"
+      ]
+    },
+    "DraftStatus": { "type": "string", "enum": ["ready", "needs_clarification", "invalid", "unsupported"] },
+    "ProposalStatus": { "type": "string", "enum": ["proposed", "accepted", "rejected", "executed", "failed", "expired"] },
+    "ExecutionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proposedBy", "requiredPermission", "createdAt", "expiresAt", "requireDryRunRevalidation"],
+      "properties": {
+        "proposedBy": { "type": "string", "minLength": 1 },
+        "approvedBy": { "type": ["string", "null"] },
+        "executionActorId": { "type": ["string", "null"] },
+        "requiredPermission": { "type": "string", "minLength": 1 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "requireDryRunRevalidation": { "type": "boolean", "const": true },
+        "requireDistinctApprover": { "type": "boolean", "default": false }
+      }
+    },
+    "CommandDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "intent", "language", "input", "explanation"],
+      "properties": {
+        "status": { "$ref": "#/$defs/DraftStatus" },
+        "intent": { "oneOf": [{ "$ref": "#/$defs/Intent" }, { "const": "unsupported" }] },
+        "language": { "$ref": "#/$defs/Language" },
+        "input": { "type": "string" },
+        "explanation": { "type": "string" },
+        "candidates": { "type": "array", "items": { "type": "string" } },
+        "command": { "type": ["object", "null"] }
+      }
+    },
+    "SignedProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "id", "status", "draft", "policy", "payloadHash", "signature"],
+      "properties": {
+        "schemaVersion": { "const": "cp1" },
+        "id": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/ProposalStatus" },
+        "draft": { "$ref": "#/$defs/CommandDraft" },
+        "policy": { "$ref": "#/$defs/ExecutionPolicy" },
+        "payloadHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "signature": { "$ref": "event-envelope.v1.json#/$defs/EnvelopeSignature" },
+        "acceptedAt": { "type": ["string", "null"], "format": "date-time" },
+        "rejectedAt": { "type": ["string", "null"], "format": "date-time" },
+        "executedAt": { "type": ["string", "null"], "format": "date-time" },
+        "rejectionReason": { "type": ["string", "null"] },
+        "failureReason": { "type": ["string", "null"] },
+        "result": { "type": ["object", "null"] }
+      }
+    }
+  }
+}

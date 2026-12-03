@@ -1,0 +1,20 @@
+name: inventory_storage
+description: Authoritative append-only SQLite EventStore, immutable ReceiptStore, signed checkpoints, materialized read tables, and verified backup/restore for InventoryOS.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  inventory_core:
+    path: ../inventory_core
+  meta: ^1.17.0
+  path: ^1.9.1
+  sqflite_common: ^2.5.4
+  sqflite_common_ffi: '>=2.3.4 <2.4.0'
+  sqlite3: '>=2.7.5 <3.0.0'
+
+dev_dependencies:
+  lints: ^5.1.1
+  test: ^1.25.0

@@ -1,0 +1,17 @@
+﻿name: inventory_core
+description: Pure Dart event-sourced core domain, causal sync, POS, cryptography, and SMARTIS engine for InventoryOS.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  collection: ^1.19.1
+  crypto: ^3.0.7
+  cryptography: ^2.7.0
+  meta: ^1.17.0
+
+dev_dependencies:
+  lints: ^5.1.1
+  test: ^1.25.0

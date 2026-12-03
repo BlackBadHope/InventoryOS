@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="InventoryOS Clean Architecture and Strict Inward Dependency Flow">
+  <defs>
+    <pattern id="archGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#334155" opacity="0.42"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#10B981"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6366F1"/>
+    </marker>
+    <clipPath id="archClip">
+      <rect x="0.5" y="0.5" width="1279" height="639" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
+    .title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #F8FAFC; font-weight: 700; }
+    .subtitle { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #CBD5E1; font-weight: 400; }
+    .muted { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #94A3B8; font-weight: 400; }
+    .eyebrow { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; fill: #38BDF8; font-weight: 600; letter-spacing: 0.9px; }
+    .pill-txt { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; fill: #CBD5E1; font-weight: 500; }
+    .card-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #F8FAFC; font-weight: 650; }
+    .card-body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #94A3B8; font-weight: 400; }
+    .mono-label { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; fill: #94A3B8; font-weight: 500; }
+  </style>
+
+  <g clip-path="url(#archClip)">
+    <rect x="0" y="0" width="1280" height="640" fill="#0B0F17"/>
+    <rect x="0" y="0" width="1280" height="640" fill="url(#archGrid)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="639" rx="16" fill="none" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="eyebrow" font-size="12">CLEAN ARCHITECTURE</text>
+  <text x="196" y="40" class="muted" font-size="13">Strict inward dependency flow · Pure Dart foundation · Schema-verified contracts</text>
+
+  <!-- Header Legend -->
+  <g transform="translate(996,25)">
+    <line x1="0" y1="11" x2="26" y2="11" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="36" y="15" class="mono-label" font-size="11">Depends On</text>
+    <rect x="132" y="3" width="14" height="14" rx="3" fill="#0D1A2B" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="154" y="15" class="mono-label" font-size="11">Core (0 Deps)</text>
+  </g>
+
+  <!-- Left Tier Rail Labels -->
+  <g>
+    <!-- Tier 1 -->
+    <text x="36" y="114" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#CBD5E1">INTERFACES</text>
+    <text x="36" y="131" class="mono" font-size="11" font-weight="500" letter-spacing="0.6" fill="#94A3B8">&amp; APPS</text>
+    <line x1="156" y1="74" x2="156" y2="174" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Tier 2 -->
+    <text x="36" y="280" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#CBD5E1">CAPABILITIES</text>
+    <text x="36" y="297" class="mono" font-size="11" font-weight="500" letter-spacing="0.6" fill="#94A3B8">PACKAGES</text>
+    <line x1="156" y1="230" x2="156" y2="346" stroke="#6366F1" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+
+    <!-- Tier 3 -->
+    <text x="36" y="444" class="mono" font-size="11" font-weight="700" letter-spacing="0.8" fill="#38BDF8">DOMAIN</text>
+    <text x="36" y="461" class="mono" font-size="11" font-weight="700" letter-spacing="0.8" fill="#38BDF8">CORE</text>
+    <line x1="156" y1="402" x2="156" y2="498" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Tier 4 -->
+    <text x="36" y="568" class="mono" font-size="11" font-weight="600" letter-spacing="0.8" fill="#10B981">CONTRACTS</text>
+    <text x="36" y="585" class="mono" font-size="11" font-weight="500" letter-spacing="0.6" fill="#94A3B8">SCHEMAS</text>
+    <line x1="156" y1="542" x2="156" y2="600" stroke="#10B981" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- ================================================================== -->
+  <!-- TIER 1: INTERFACES & APPS (y=66..182, h=116)                       -->
+  <!-- ================================================================== -->
+  <g>
+    <!-- apps/mobile_app (x=180, w=520) -->
+    <rect x="180" y="66" width="520" height="116" rx="12" fill="#111827" stroke="#334155" stroke-width="1"/>
+    <rect x="202" y="84" width="150" height="24" rx="6" fill="#0C2135" stroke="#1D4D73" stroke-width="1"/>
+    <text x="277" y="100" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#38BDF8">apps/mobile_app</text>
+    <text x="678" y="100" text-anchor="end" class="mono-label" font-size="11">FLUTTER CLIENT</text>
+    <text x="202" y="132" class="card-title" font-size="16">Flutter Multi-Platform Application</text>
+    <text x="202" y="156" class="card-body" font-size="13">Android · iOS · Windows — Offline UI, Bucket Scanner &amp; Mobile POS</text>
+
+    <!-- apps/local_host (x=724, w=520) -->
+    <rect x="724" y="66" width="520" height="116" rx="12" fill="#111827" stroke="#334155" stroke-width="1"/>
+    <rect x="746" y="84" width="142" height="24" rx="6" fill="#171A36" stroke="#363B7A" stroke-width="1"/>
+    <text x="817" y="100" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#818CF8">apps/local_host</text>
+    <text x="1222" y="100" text-anchor="end" class="mono-label" font-size="11">NATIVE AI HOST</text>
+    <text x="746" y="132" class="card-title" font-size="16">SMARTIS Native EXE + Qwen3 CP1 Bridge</text>
+    <text x="746" y="156" class="card-body" font-size="13">Standalone GGUF Local Inference · Signed Proposals · Fail-Open Runtime</text>
+  </g>
+
+  <!-- Dependency Bus: Tier 1 -> Tier 2 (y=182..222) -->
+  <g>
+    <!-- Drop from Tier 1 cards to bus y=202 -->
+    <line x1="440" y1="182" x2="440" y2="202" stroke="#64748B" stroke-width="1.5"/>
+    <line x1="984" y1="182" x2="984" y2="202" stroke="#64748B" stroke-width="1.5"/>
+    <!-- Horizontal distribution bus -->
+    <line x1="350" y1="202" x2="1073" y2="202" stroke="#64748B" stroke-width="1.5"/>
+    <!-- Drops into 3 Capability cards -->
+    <line x1="350" y1="202" x2="350" y2="219" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="712" y1="202" x2="712" y2="219" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="1073" y1="202" x2="1073" y2="219" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+    <!-- Subtle junction dots -->
+    <circle cx="440" cy="202" r="2.5" fill="#64748B"/>
+    <circle cx="984" cy="202" r="2.5" fill="#64748B"/>
+  </g>
+
+  <!-- ================================================================== -->
+  <!-- TIER 2: CAPABILITY PACKAGES (y=222..354, h=132)                    -->
+  <!-- ================================================================== -->
+  <g>
+    <!-- packages/inventory_storage (x=180, w=341) -->
+    <rect x="180" y="222" width="341" height="132" rx="12" fill="#111827" stroke="#334155" stroke-width="1"/>
+    <rect x="200" y="240" width="206" height="24" rx="6" fill="#151E2E" stroke="#263449" stroke-width="1"/>
+    <text x="303" y="256" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#F8FAFC">packages/inventory_storage</text>
+    <text x="200" y="289" class="card-title" font-size="15">SQLite Event Store</text>
+    <text x="200" y="311" class="card-body" font-size="12.5">Append-only Event Log + Hash-Chain</text>
+    <text x="200" y="334" class="mono-label" font-size="11">WAL · SNAPSHOTS · INTEGRITY</text>
+
+    <!-- packages/inventory_sync (x=541, w=342) -->
+    <rect x="541" y="222" width="342" height="132" rx="12" fill="#111827" stroke="#334155" stroke-width="1"/>
+    <rect x="561" y="240" width="186" height="24" rx="6" fill="#151E2E" stroke="#263449" stroke-width="1"/>
+    <text x="654" y="256" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#F8FAFC">packages/inventory_sync</text>
+    <text x="561" y="289" class="card-title" font-size="15">Wi-Fi LAN + BLE Mesh</text>
+    <text x="561" y="311" class="card-body" font-size="12.5">HTTP/WS Sync · BLE MTU/CRC16 · E2EE</text>
+    <text x="561" y="334" class="mono-label" font-size="11">QR X25519 · AES-256-GCM</text>
+
+    <!-- packages/inventory_enterprise (x=903, w=341) -->
+    <rect x="903" y="222" width="341" height="132" rx="12" fill="#111827" stroke="#334155" stroke-width="1"/>
+    <rect x="923" y="240" width="226" height="24" rx="6" fill="#151E2E" stroke="#263449" stroke-width="1"/>
+    <text x="1036" y="256" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#F8FAFC">packages/inventory_enterprise</text>
+    <text x="923" y="289" class="card-title" font-size="15">Enterprise Mobile POS</text>
+    <text x="923" y="311" class="card-body" font-size="12.5">PRRO · ESC/POS · Geofence · ERP/IoT</text>
+    <text x="923" y="334" class="mono-label" font-size="11">SOFTPOS · FISCAL · ADAPTERS</text>
+  </g>
+
+  <!-- Dependency Arrows: Tier 2 -> Core (y=354..394) -->
+  <g>
+    <line x1="350" y1="354" x2="350" y2="391" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arr-sky)"/>
+    <line x1="712" y1="354" x2="712" y2="391" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arr-sky)"/>
+    <line x1="1073" y1="354" x2="1073" y2="391" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arr-sky)"/>
+    <text x="531" y="378" text-anchor="middle" class="mono-label" font-size="10.5">implements domain ports</text>
+    <text x="892" y="378" text-anchor="middle" class="mono-label" font-size="10.5">strict inward dependency</text>
+  </g>
+
+  <!-- ================================================================== -->
+  <!-- TIER 3: CORE FOUNDATION (y=394..506, h=112) — HIGHLIGHTED          -->
+  <!-- ================================================================== -->
+  <g>
+    <rect x="180" y="394" width="1064" height="112" rx="12" fill="#0D1A2B" stroke="#38BDF8" stroke-width="1.6"/>
+    <!-- Top bar inside core -->
+    <rect x="204" y="412" width="218" height="26" rx="6" fill="#0C2135" stroke="#1D4D73" stroke-width="1"/>
+    <text x="313" y="429" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#38BDF8">packages/inventory_core</text>
+
+    <text x="438" y="430" class="card-title" font-size="15.5">Deterministic Event-Sourced Domain Foundation</text>
+
+    <!-- Zero deps badge on right -->
+    <rect x="996" y="412" width="224" height="26" rx="6" fill="#092520" stroke="#155E4B" stroke-width="1"/>
+    <circle cx="1012" cy="425" r="3.5" fill="#10B981"/>
+    <text x="1024" y="429" class="mono" font-size="11.5" font-weight="600" fill="#10B981">PURE DART · 0 DEPENDENCIES</text>
+
+    <!-- 5 Core capability pills -->
+    <g transform="translate(204,456)">
+      <rect x="0" y="0" width="168" height="32" rx="6" fill="#11243B" stroke="#1E4266" stroke-width="1"/>
+      <text x="84.0" y="20" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#F8FAFC">Event Sourcing</text>
+    </g>
+    <g transform="translate(384,456)">
+      <rect x="0" y="0" width="238" height="32" rx="6" fill="#11243B" stroke="#1E4266" stroke-width="1"/>
+      <text x="119.0" y="20" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#F8FAFC">Hybrid Logical Clocks (HLC)</text>
+    </g>
+    <g transform="translate(634,456)">
+      <rect x="0" y="0" width="190" height="32" rx="6" fill="#11243B" stroke="#1E4266" stroke-width="1"/>
+      <text x="95.0" y="20" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#F8FAFC">Ed25519 / HMAC Auth</text>
+    </g>
+    <g transform="translate(836,456)">
+      <rect x="0" y="0" width="162" height="32" rx="6" fill="#11243B" stroke="#1E4266" stroke-width="1"/>
+      <text x="81.0" y="20" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#F8FAFC">RBAC &amp; Guard</text>
+    </g>
+    <g transform="translate(1010,456)">
+      <rect x="0" y="0" width="210" height="32" rx="6" fill="#11243B" stroke="#1E4266" stroke-width="1"/>
+      <text x="105.0" y="20" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#F8FAFC">SMARTIS Policy Engine</text>
+    </g>
+  </g>
+
+  <!-- Schema Validation Connectors: Core <-> Contracts (y=506..536) -->
+  <g>
+    <line x1="350" y1="536" x2="350" y2="509" stroke="#10B981" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arr-emerald)"/>
+    <line x1="712" y1="536" x2="712" y2="509" stroke="#10B981" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arr-emerald)"/>
+    <line x1="1073" y1="536" x2="1073" y2="509" stroke="#10B981" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arr-emerald)"/>
+    <text x="531" y="525" text-anchor="middle" class="mono-label" font-size="10.5">schema-enforced contracts</text>
+    <text x="892" y="525" text-anchor="middle" class="mono-label" font-size="10.5">cross-runtime compatibility</text>
+  </g>
+
+  <!-- ================================================================== -->
+  <!-- TIER 4: BOTTOM CONTRACT RAIL (y=536..606, h=70)                    -->
+  <!-- ================================================================== -->
+  <g>
+    <rect x="180" y="536" width="1064" height="70" rx="12" fill="#111827" stroke="#155E4B" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <rect x="204" y="556" width="112" height="30" rx="6" fill="#092520" stroke="#155E4B" stroke-width="1"/>
+    <text x="260" y="575" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#10B981">contracts/</text>
+    <text x="332" y="575" class="card-title" font-size="14.5">Draft 2020-12 JSON Schemas</text>
+
+    <!-- 4 schema pills -->
+    <g transform="translate(734,556)">
+      <rect x="0" y="0" width="136" height="30" rx="6" fill="#151E2E" stroke="#263449" stroke-width="1"/>
+      <text x="68.0" y="19" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#CBD5E1">event-envelope</text>
+    </g>
+    <g transform="translate(880,556)">
+      <rect x="0" y="0" width="90" height="30" rx="6" fill="#151E2E" stroke="#263449" stroke-width="1"/>
+      <text x="45.0" y="19" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#CBD5E1">sync-v1</text>
+    </g>
+    <g transform="translate(980,556)">
+      <rect x="0" y="0" width="112" height="30" rx="6" fill="#151E2E" stroke="#263449" stroke-width="1"/>
+      <text x="56.0" y="19" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#CBD5E1">pos-events</text>
+    </g>
+    <g transform="translate(1102,556)">
+      <rect x="0" y="0" width="118" height="30" rx="6" fill="#151E2E" stroke="#263449" stroke-width="1"/>
+      <text x="59.0" y="19" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#CBD5E1">smartis-cp1</text>
+    </g>
+  </g>
+</svg>

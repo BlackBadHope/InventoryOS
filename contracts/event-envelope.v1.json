@@ -1,0 +1,97 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inventoryos.local/contracts/event-envelope.v1.json",
+  "title": "InventoryOS Event Envelope v1",
+  "description": "Immutable, hash-chained, cryptographically signed authoritative domain event envelope.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "revision",
+    "eventId",
+    "eventType",
+    "aggregateType",
+    "aggregateId",
+    "hlc",
+    "occurredAt",
+    "originDeviceId",
+    "actorId",
+    "baseRevision",
+    "entityVersion",
+    "idempotencyKey",
+    "prevHash",
+    "eventHash",
+    "signature",
+    "payload"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "eventId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "role_created", "user_created", "user_role_assigned", "user_suspended", "user_activated",
+        "node_created", "item_type_created", "item_created", "item_placed", "item_moved",
+        "item_received", "item_consumed", "item_counted", "item_adjusted", "item_lost",
+        "item_reserved", "reservation_released", "reservation_fulfilled",
+        "code_assigned", "code_revoked", "code_scanned",
+        "relation_created", "rule_created", "task_created", "task_resolved", "task_dismissed",
+        "tag_created", "entity_tagged", "saved_view_created",
+        "entity_soft_deleted", "entity_restored",
+        "device_registered", "device_revoked", "device_telemetry_recorded",
+        "smartis_proposal_created", "smartis_proposal_approved", "smartis_proposal_rejected",
+        "smartis_proposal_executed", "smartis_proposal_failed",
+        "smartis_signal_created", "smartis_signal_dismissed", "smartis_signal_resolved",
+        "shift_opened", "shift_closed", "sale_created", "sale_item_added", "sale_item_removed",
+        "sale_completed", "sale_voided", "payment_authorized", "payment_captured", "payment_failed",
+        "fiscal_receipt_issued", "refund_processed"
+      ]
+    },
+    "aggregateType": {
+      "type": "string",
+      "enum": [
+        "role", "user", "node", "item_type", "item", "placement", "reservation", "code",
+        "relation", "rule", "task", "tag", "saved_view", "trash", "device",
+        "smartis_proposal", "smartis_signal",
+        "pos_shift", "pos_sale", "pos_payment", "pos_receipt", "pos_refund", "audit"
+      ]
+    },
+    "aggregateId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "hlc": { "$ref": "#/$defs/Hlc" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "originDeviceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "actorId": { "type": ["string", "null"], "minLength": 1, "maxLength": 128 },
+    "bootstrapMode": { "type": "boolean", "default": false },
+    "causalTransactionId": { "type": ["string", "null"] },
+    "baseRevision": { "type": "integer", "minimum": 0 },
+    "entityVersion": { "type": "integer", "minimum": 1 },
+    "idempotencyKey": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "prevHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "eventHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "signature": { "$ref": "#/$defs/EnvelopeSignature" },
+    "payload": { "type": "object" }
+  },
+  "$defs": {
+    "Hlc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["physicalMs", "logical", "nodeId"],
+      "properties": {
+        "physicalMs": { "type": "integer", "minimum": 0 },
+        "logical": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "nodeId": { "type": "string", "minLength": 1, "maxLength": 128 }
+      }
+    },
+    "EnvelopeSignature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "keyId", "value"],
+      "properties": {
+        "algorithm": { "type": "string", "enum": ["hmac-sha256", "ed25519"] },
+        "keyId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

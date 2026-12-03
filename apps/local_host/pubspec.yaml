@@ -1,0 +1,22 @@
+name: local_host
+description: Pure-Dart InventoryOS Phase 3 SMARTIS Local Host combining SyncV1 LAN server, Qwen3-4B GGUF LLM bridge with deterministic offline fallback, signed proposal lifecycle, and proactive advisor signals.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  crypto: ^3.0.7
+  inventory_core:
+    path: ../../packages/inventory_core
+  inventory_storage:
+    path: ../../packages/inventory_storage
+  inventory_sync:
+    path: ../../packages/inventory_sync
+  meta: ^1.17.0
+  path: ^1.9.1
+
+dev_dependencies:
+  lints: ^5.1.1
+  test: ^1.25.0
